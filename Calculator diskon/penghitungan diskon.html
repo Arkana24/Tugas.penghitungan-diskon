@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>penghitungan Diskon</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f2f2f2;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Kalkulator Diskon</h2>
+    <input type="number" id="harga" placeholder="Masukkan Harga Asli">
+    <input type="number" id="diskon" placeholder="Masukkan Diskon (%)">
+    <button onclick="hitungDiskon()">Hitung</button>
+    <div class="result" id="hasil"></div>
+  </div>
+
+  <script>
+    function hitungDiskon() {
+      let harga = document.getElementById("harga").value;
+      let diskon = document.getElementById("diskon").value;
+
+      if (harga === "" || diskon === "") {
+        document.getElementById("hasil").innerHTML = " !!!Masukkan harga & diskon terlebih dahulu!";
+        return;
+      }
+
+      harga = parseFloat(harga);
+      diskon = parseFloat(diskon);
+
+      if (diskon < 0 || diskon > 100) {
+        document.getElementById("hasil").innerHTML = " !!!Diskon harus antara 0% - 100%";
+        return;
+      }
+
+      let potongan = harga * (diskon / 100);
+      let total = harga - potongan;
+
+      document.getElementById("hasil").innerHTML =
+        `Harga Asli: Rp ${harga.toLocaleString()} <br>
+         Diskon: ${diskon}% <br>
+         Potongan: Rp ${potongan.toLocaleString()} <br>
+         <hr>
+         Harga Setelah Diskon: <b>Rp ${total.toLocaleString()}</b>`;
+    }
+  </script>
+</body>
+</html>
